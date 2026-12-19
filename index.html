@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>MedicaCare | Waiting list</title>
+    <meta name="claude:search"
+        content="Waiting-list landing page for MedicaCare, an Android app in development that reminds adults who manage several daily medicines to take them, records each dose and helps when a dose is late. It shows a planned Premium price of $2.99 a month and one button to join the waiting list. It is a pre-launch interest test (fake door or smoke test) in Arabic and English.">
+        <!-- css styles -->
+    <style>
+        :root {
+            --bg: #f4f8f7;
+            --card: #ffffff;
+            --ink: #14302b;
+            --muted: #4a6460;
+            --brand: #0d7a6b;
+            --brand-ink: #ffffff;
+            --line: #d3e3df;
+            --warn-bg: #fff6e0;
+            --warn-ink: #5c4300;
+            --price-bg: #e6f4f1;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0f1c1a;
+                --card: #172a27;
+                --ink: #e8f3f0;
+                --muted: #a9c2bd;
+                --brand: #3cc3ae;
+                --brand-ink: #06231e;
+                --line: #2a4540;
+                --warn-bg: #2f2710;
+                --warn-ink: #f3dc9b;
+                --price-bg: #12312c;
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0f1c1a;
+            --card: #172a27;
+            --ink: #e8f3f0;
+            --muted: #a9c2bd;
+            --brand: #3cc3ae;
+            --brand-ink: #06231e;
+            --line: #2a4540;
+            --warn-bg: #2f2710;
+            --warn-ink: #f3dc9b;
+            --price-bg: #12312c;
+            color-scheme: dark;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .wrap {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 20px 18px 40px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--brand);
+        }
+
+        .lang {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .eyebrow {
+            margin: 22px 0 6px;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        h1 {
+            font-size: 32px;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+
+        .sub {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 19px;
+        }
+
+        .cta {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--brand);
+            color: var(--brand-ink);
+            font-weight: 700;
+            font-size: 20px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .micro {
+            margin: 10px 0 0;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .cards {
+            display: grid;
+            gap: 12px;
+            margin: 26px 0;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin: 0 0 6px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .price {
+            background: var(--price-bg);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin: 0 0 20px;
+        }
+
+        .price strong {
+            font-size: 22px;
+        }
+
+        .price p {
+            margin: 6px 0 0;
+            font-size: 17px;
+        }
+
+        .honest {
+            background: var(--warn-bg);
+            color: var(--warn-ink);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin: 22px 0;
+            font-size: 16px;
+        }
+
+        .note {
+            display: none;
+            margin-top: 10px;
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .foot {
+            margin-top: 28px;
+            font-size: 14px;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+        }
+
+        .en {
+            display: none;
+        }
+
+        :root[data-lang="en"] .en {
+            display: block;
+        }
+
+        :root[data-lang="en"] .ar {
+            display: none;
+        }
+
+        :root[data-lang="en"] span.en,
+        :root[data-lang="en"] a.en {
+            display: inline;
+        }
+
+        :root[data-lang="en"] a.cta.en {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="top">
+            <div class="logo">MedicaCare</div>
+            <button class="lang" id="langBtn" type="button">English</button>
+        </div>
+
+        <!-- Arabic  -->
+        <section class="ar" lang="ar" dir="rtl">
+            <p class="eyebrow">قائمة الانتظار · تطبيق أندرويد قيد التطوير</p>
+            <h1>نظّم أدويتك بدون ما تقلق</h1>
+            <p class="sub">MedicaCare بيذكّرك بالوقت
+                المناسب، وبيسجّل كل جرعة، وبيساعدك لما تتأخر جرعة. لمن يدير عدة أدوية يومية، لنفسه أو لأحد والديه.</p>
+            <a class="cta cta-link" href="#" rel="noopener" target="_blank">انضم لقائمة الانتظار</a>
+            <p class="micro">بياخد دقيقة. بنستخدم وسيلة التواصل بس لنخبرك لما يجهز التطبيق ولنسألك كم سؤال.</p>
+            <p class="note" id="noteAr">رابط التسجيل قيد الإعداد. جرّب بعد قليل.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h2>الجرعة المتأخرة ما بتتركك تخمّن</h2>
+                    <p>التطبيق بيسجّل الوقت الفعلي لأخذ الدواء. وإذا فعّلت الخيار، بيحرّك التذكير الجاي ليحافظ على
+                        الفاصل الي حدده الطبيب أو الصيدلي.</p>
+                </div>
+                <div class="card">
+                    <h2>تذكيرات على قد يومك</h2>
+                    <p>اختر ساعة ثابتة أو وقت الوجبة التقريبي لكل دواء.</p>
+                </div>
+                <div class="card">
+                    <h2>بسيط عن قصد</h2>
+                    <p>خطوات قليلة، زر تخطّي (Skip)، بدون إعلانات. العربية والعمل بدون إنترنت مخططان.</p>
+                </div>
+            </div>
+
+            <div class="price">
+                <strong>مجاني للبداية</strong>
+                <p>Premium (مخطط): <strong>$2.99 شهرياً</strong> أو <strong>$17.99 سنوياً</strong>. هذا سعر الإطلاق الي
+                    بتقدر تحجزه. ما بنسحب أي مبلغ هلأ.</p>
+            </div>
+
+            <div class="honest"><strong>لسا ما انبنى.</strong> التطبيق قيد التطوير، وبنتأكد إنه مفيد قبل ما نبنيه.
+                MedicaCare ما بيحلّ محل الطبيب أو الصيدلي، وما بيحدد جرعات عنك.</div>
+
+            <a class="cta cta-link" href="#" rel="noopener" target="_blank">انضم لقائمة الانتظار</a>
+        </section>
+
+        <!-- English -->
+        <section class="en" lang="en" dir="ltr">
+            <p class="eyebrow">Waiting list · Android app in development</p>
+            <h1>Organize your medicines without having to worry</h1>
+            <p class="sub">MedicaCare reminds you at the right time, records each dose, and helps when a dose is late.
+                For adults who manage several daily medicines, for themselves or for a parent.</p>
+            <a class="cta cta-link" href="#" rel="noopener" target="_blank">Join the waiting list</a>
+            <p class="micro">It takes one minute. We only use your contact to tell you when the app is ready and to ask
+                a few questions.</p>
+            <p class="note" id="noteEn">The sign-up link is being set up. Please try again shortly.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h2>A late dose won’t leave you guessing</h2>
+                    <p>The app records the real time you took it. If you switch the option on, it moves your next
+                        reminder to keep the gap your doctor or pharmacist gave you.</p>
+                </div>
+                <div class="card">
+                    <h2>Reminders that fit your day</h2>
+                    <p>Choose a clock time or an approximate meal time for each medicine.</p>
+                </div>
+                <div class="card">
+                    <h2>Simple on purpose</h2>
+                    <p>Few steps, a Skip button, no ads. Arabic and offline use are planned.</p>
+                </div>
+            </div>
+
+            <div class="price">
+                <strong>Free to start</strong>
+                <p>Premium (planned): <strong>$2.99 per month</strong> or <strong>$17.99 per year</strong>. This is the
+                    launch price you can reserve. Nothing is charged now.</p>
+            </div>
+
+            <div class="honest"><strong>Not built yet.</strong> MedicaCare is still in development. We are checking that
+                it is useful before we build it. MedicaCare does not replace your doctor or pharmacist, and it never
+                decides doses for you.</div>
+
+            <a class="cta cta-link" href="#" rel="noopener" target="_blank">Join the waiting list</a>
+        </section>
+
+        <div class="foot">
+            <span class="ar" lang="ar" dir="rtl">مشروع طالبة في الكلية الجامعية للعلوم التطبيقية (UCAS)، مساق ITCS
+                4207.</span>
+            <span class="en" lang="en" dir="ltr">A student project at University College of Applied Sciences (UCAS),
+                course ITCS 4207.</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+
+            var FORM_URL = "";        // the Google Form link
+            var SOURCE_PARAM = "";    // the pre-filled "Source" field name,
+
+
+            // Source per channel comes from the link hash
+            var rawHash = (location.hash || "").replace("#", "").toLowerCase();
+            var source = /^[a-z0-9-]{1,30}$/.test(rawHash) ? rawHash : "direct";
+
+            function target() {
+                if (!FORM_URL) return "";
+                if (!SOURCE_PARAM) return FORM_URL;
+                return FORM_URL + (FORM_URL.indexOf("?") === -1 ? "?" : "&") + encodeURIComponent(SOURCE_PARAM) + "=" + encodeURIComponent(source);
+            }
+
+            var links = document.querySelectorAll(".cta-link");
+            var t = target();
+            for (var i = 0; i < links.length; i++) {
+                (function (a) {
+                    if (t) { a.setAttribute("href", t); }
+                    else {
+                        a.addEventListener("click", function (e) {
+                            e.preventDefault();
+                            var n = document.getElementById(document.documentElement.getAttribute("data-lang") === "en" ? "noteEn" : "noteAr");
+                            if (n) n.style.display = "block";
+                        });
+                    }
+                })(links[i]);
+            }
+
+            // Language toggle 
+            var root = document.documentElement, btn = document.getElementById("langBtn");
+            function setLang(l) {
+                root.setAttribute("data-lang", l);
+                root.setAttribute("lang", l);
+                root.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+                btn.textContent = l === "ar" ? "English" : "العربية";
+            }
+            setLang("ar");
+            btn.addEventListener("click", function () { setLang(root.getAttribute("data-lang") === "en" ? "ar" : "en"); });
+        })();
+    </script>
+</body>
+
+</html>
